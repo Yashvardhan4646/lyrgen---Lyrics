@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LYRGEN // Professional Flat Lyrics Finder</title>
+  <meta name="description" content="Search accurate song lyrics. High-contrast professional minimalist layout.">
+  <!-- Load stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">L</div>
+        <span class="brand-name">LyrGen</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span class="status-text">Database Connected</span>
+      </div>
+    </header>
+
+    <!-- Main Content Frame -->
+    <main class="app-body">
+
+      <!-- Left Column: Control Pane (Song Search only) -->
+      <aside class="control-pane">
+        
+        <div id="search-pane" class="pane-content">
+          <div class="pane-header">
+            <h2 class="pane-title">Song Finder</h2>
+            <p class="pane-subtitle">Search database or iTunes for accurate lyrics</p>
+          </div>
+          
+          <div class="search-container">
+            <div class="input-group search-input-group">
+              <input type="text" id="search-input" class="input-flat" placeholder="Enter song title, artist, or genre..." aria-label="Search lyrics">
+              <button id="search-clear" class="btn-clear hidden" title="Clear search" type="button">&times;</button>
+              <button id="search-btn" class="btn-flat" type="button">Search</button>
+            </div>
+            
+            <div class="search-suggestions">
+              <span class="suggestions-label">Suggestions:</span>
+              <button class="suggestion-tag" type="button">Lose Yourself</button>
+              <button class="suggestion-tag" type="button">Bohemian Rhapsody</button>
+              <button class="suggestion-tag" type="button">Adele</button>
+              <button class="suggestion-tag" type="button">Believer</button>
+            </div>
+          </div>
+
+          <!-- List of Search Results -->
+          <div id="search-results" class="results-list">
+            <div class="no-results">
+              <span style="font-size: 2rem; font-family: monospace;">🔎</span>
+              <p>Type a song query above or select a suggestion to begin</p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Right Column: Lyrics Reader Pane -->
+      <section class="reader-pane" aria-live="polite">
+        
+        <!-- Splash / Default Screen -->
+        <div id="reader-splash" class="reader-splash">
+          <div class="splash-icon">♫</div>
+          <h1 class="splash-title">No Lyrics Active</h1>
+          <p class="splash-desc">Search for an artist or song title on the left sidebar to load lyrics. High-fidelity database and live queries active.</p>
+        </div>
+
+        <!-- Active Lyrics Screen (Styled as an integrated sheet card) -->
+        <div id="reader-active" class="hidden lyrics-sheet-wrapper">
+          <div class="lyrics-sheet">
+            
+            <!-- Sheet Header (Metadata & Primary Actions) -->
+            <div class="sheet-header">
+              <div class="reader-metadata">
+                <h2 id="active-title" class="reader-song-title">Song Title</h2>
+                <p id="active-subtitle" class="reader-song-artist">Artist Name</p>
+                <div id="active-metadata-badges" class="metadata-badges">
+                  <!-- Badges populated dynamically: e.g. [Album] [Year] [Genre] -->
+                </div>
+              </div>
+              <div class="reader-actions">
+                <button id="action-copy" class="btn-secondary-flat" title="Copy to Clipboard">📋 Copy</button>
+                <button id="action-download" class="btn-secondary-flat" title="Download Text File">💾 Download</button>
+              </div>
+            </div>
+
+            <!-- Sheet Toolbar (Font size, line height controls only) -->
+            <div class="sheet-toolbar">
+              <div class="toolbar-group">
+                <div class="toolbar-item">
+                  <span>Font Size:</span>
+                  <button id="font-decrease" class="btn-secondary-flat btn-icon-only" style="padding: 2px 8px; height: auto;">-</button>
+                  <span id="font-size-val" style="min-width: 25px; text-align: center; font-family: monospace;">18px</span>
+                  <button id="font-increase" class="btn-secondary-flat btn-icon-only" style="padding: 2px 8px; height: auto;">+</button>
+                </div>
+                <div class="toolbar-item">
+                  <span>Line Height:</span>
+                  <button id="lh-decrease" class="btn-secondary-flat btn-icon-only" style="padding: 2px 8px; height: auto;">-</button>
+                  <span id="lh-val" style="min-width: 25px; text-align: center; font-family: monospace;">1.8</span>
+                  <button id="lh-increase" class="btn-secondary-flat btn-icon-only" style="padding: 2px 8px; height: auto;">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Central scrollable sheet body displaying lyrics -->
+            <div id="lyrics-viewport" class="sheet-body">
+              <div class="lyrics-container">
+                <pre id="lyrics-display" class="lyrics-content">
+                  <!-- Song lyrics text here -->
+                </pre>
+              </div>
+            </div>
+
+            <!-- Sheet Footer: Bottom Audio Preview Player (If song has iTunes preview url) -->
+            <div id="audio-player-container" class="sheet-footer hidden">
+              <div class="audio-preview-info">
+                <div id="wave-indicator" class="preview-waveform">
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                </div>
+                <div>
+                  <strong>Song Audio Preview</strong> (30 seconds)
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <span id="audio-time" style="font-family: monospace; font-size: 0.8125rem;">0:00 / 0:30</span>
+                <button id="btn-audio-play" class="btn-flat" style="padding: 0.5rem 1rem;">Play Preview</button>
+              </div>
+              <audio id="audio-preview-element"></audio>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="hidden"></div>
+
+  <!-- Load script files in order -->
+  <script src="songs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
